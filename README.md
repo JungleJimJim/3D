@@ -18,4 +18,10 @@ embedded playback and rejects `file:///` pages with player error 153.
 
 Edit `products.js`. Counts, filters, cards, search results, and categories update automatically.
 
-Products link to Gumroad for authoritative descriptions, licensing, pricing and checkout. The catalog is a static snapshot because Gumroad storefront pages do not expose a browser-safe public catalog API for an unauthenticated GitHub Pages site.
+Products link to Gumroad for authoritative licensing, pricing and checkout. To refresh the public Gumroad catalog and all five Sketchfab collections, run:
+
+```powershell
+node .\scripts\update-live-data.mjs
+```
+
+The updater follows every current public results page, refreshes product prices and thumbnails, updates each model roster, and rebuilds the shared model metadata file with descriptions, tags, thumbnails, vertex counts and triangle counts. Review the generated changes before publishing.
