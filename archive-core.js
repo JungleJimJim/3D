@@ -1,6 +1,6 @@
 const MODELS=window.ARCHIVE_MODELS.map(([id,name])=>({id,name}));
 const cfg=window.ARCHIVE_CONFIG;
-const metadataReady=window.MODEL_METADATA?Promise.resolve():new Promise(resolve=>{const s=document.createElement('script');s.src='model-metadata.js';s.onload=resolve;s.onerror=resolve;document.head.appendChild(s)});
+const metadataReady=window.MODEL_METADATA?Promise.resolve():new Promise(resolve=>{const s=document.createElement('script');s.src='model-metadata.js?v=thumbnails-1';s.onload=resolve;s.onerror=resolve;document.head.appendChild(s)});
 const FALLBACK_THUMBS={ffb50bc159ea47dea6cc78bd49389c5f:'https://media.sketchfab.com/models/ffb50bc159ea47dea6cc78bd49389c5f/thumbnails/4b013f078d59448385bb5b1d2b399d40/cb9cd8f299804efd9077f6598fa6ad07.jpeg'};
 const viewer=document.querySelector('#fighter-viewer'),nameEl=document.querySelector('#fighter-name'),numberEl=document.querySelector('#fighter-number'),currentEl=document.querySelector('#selection-current'),totalEl=document.querySelector('#selection-total'),roster=document.querySelector('#roster-grid'),sourceLink=document.querySelector('#sketchfab-link'),loading=document.querySelector('#fighter-loading'),descriptionEl=document.querySelector('#model-description'),vertexEl=document.querySelector('#vertex-count'),triangleEl=document.querySelector('#triangle-count'),barsEl=document.querySelector('#power-bars');
 const tagsEl=document.createElement('div');tagsEl.className='model-tags';descriptionEl.after(tagsEl);

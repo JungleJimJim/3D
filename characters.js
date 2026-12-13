@@ -81,7 +81,7 @@ const FIGHTERS = [
 ["1518e6b525464003ae757d4ee5dd2b9b","Self-powered Potato Cyborg Learning How To Walk"],
 ["ab38162659024aa491908d4993d8331a","Ed Stronaut, Astronaut extraordinaire"]
 ].map(([id,name])=>({id,name}));
-const metadataReady=window.MODEL_METADATA?Promise.resolve():new Promise(resolve=>{const s=document.createElement('script');s.src='model-metadata.js';s.onload=resolve;s.onerror=resolve;document.head.appendChild(s)});
+const metadataReady=window.MODEL_METADATA?Promise.resolve():new Promise(resolve=>{const s=document.createElement('script');s.src='model-metadata.js?v=thumbnails-1';s.onload=resolve;s.onerror=resolve;document.head.appendChild(s)});
 const FALLBACK_THUMBS={a6c665e96e964a3b9dbcd1705b7376a6:'https://media.sketchfab.com/models/a6c665e96e964a3b9dbcd1705b7376a6/thumbnails/fd9760a688d34389a7c6f31f504eda38/88e7a2b4040e4e6dbf42c66018c336d5.jpeg',ffb50bc159ea47dea6cc78bd49389c5f:'https://media.sketchfab.com/models/ffb50bc159ea47dea6cc78bd49389c5f/thumbnails/4b013f078d59448385bb5b1d2b399d40/cb9cd8f299804efd9077f6598fa6ad07.jpeg'};
 
 const viewer=document.querySelector('#fighter-viewer'), nameEl=document.querySelector('#fighter-name'), numberEl=document.querySelector('#fighter-number'), currentEl=document.querySelector('#selection-current'), totalEl=document.querySelector('#selection-total'), roster=document.querySelector('#roster-grid'), sourceLink=document.querySelector('#sketchfab-link'), loading=document.querySelector('#fighter-loading'), descriptionEl=document.querySelector('#model-description'), vertexEl=document.querySelector('#vertex-count'), triangleEl=document.querySelector('#triangle-count'), barsEl=document.querySelector('#power-bars');
