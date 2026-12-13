@@ -1,4 +1,9 @@
 const FIGHTERS = [
+["0d669d60bdd644b0b231a10751dad381","Intergalactic Police Officer (animated)"],
+["50a28264cb64498b84027627a67b7fb6","The Bouncer (animated)"],
+["87ef88e1bfc044b89dad84e8a5c6b193","Evil Alien Ice Fish By Jungle Jim (animated)"],
+["768362b84f1a4b74aade375fc47bdbc2","Adriana Ilma (animated)"],
+["c775a977606a4e4e990afe783c6bc845","Astronaut by Jungle Jim"],
 ["215dacbebf094c0292b31aeaf7b968ee","Le Pink Mech By Jungle Jim"],
 ["90c6afc1f0374bed98ecf404d9ce228c","Background People add-on for Blender"],
 ["9ef7dbea47854f49b496e8c0a8332157","Anna Ipati (animated)"],

@@ -154,8 +154,9 @@ async function writeCollections(all) {
   await writeFile(new URL('model-metadata.js', ROOT), `window.MODEL_METADATA=${js(metadata)};\n`);
 }
 
-const products = await gumroadProducts();
-await writeProducts(products);
+const modelsOnly = process.argv.includes('--models-only');
+const products = modelsOnly ? [] : await gumroadProducts();
+if (!modelsOnly) await writeProducts(products);
 const collections = {};
 for (const [key, config] of Object.entries(COLLECTIONS)) collections[key] = await collectionModels(config.id);
 await writeCollections(collections);
