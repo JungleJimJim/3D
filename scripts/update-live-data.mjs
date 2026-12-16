@@ -155,9 +155,12 @@ async function writeCollections(all) {
 }
 
 const modelsOnly = process.argv.includes('--models-only');
+const productsOnly = process.argv.includes('--products-only');
 const products = modelsOnly ? [] : await gumroadProducts();
 if (!modelsOnly) await writeProducts(products);
 const collections = {};
-for (const [key, config] of Object.entries(COLLECTIONS)) collections[key] = await collectionModels(config.id);
-await writeCollections(collections);
+if (!productsOnly) {
+  for (const [key, config] of Object.entries(COLLECTIONS)) collections[key] = await collectionModels(config.id);
+  await writeCollections(collections);
+}
 console.log(JSON.stringify({ products: products.length, models: Object.fromEntries(Object.entries(collections).map(([key, value]) => [key, value.length])), uniqueModels: new Set(Object.values(collections).flat().map(model => model.uid)).size }, null, 2));
