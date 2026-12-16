@@ -1,184 +1,23 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Jungle Jim's Store and 3D Portfolio — production-ready Blender add-ons, software and 3D assets by Background People.">
-  <meta name="theme-color" content="#090a0c">
-  <title>Jungle Jim's Store and 3D Portfolio — Tools & 3D Assets</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=mobile-nav-1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101011">
+  <title>Jungle Jim — Free 3D Models, Games &amp; Shop</title>
+  <meta name="description" content="Explore Jungle Jim's free 3D models, indie games, Blender add-ons, software and textures.">
+  <link rel="preload" href="anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="jim.webp" as="image">
+  <link rel="stylesheet" href="studio.css">
 </head>
 <body>
-  <div class="noise" aria-hidden="true"></div>
-  <header class="nav shell">
-    <a class="brand" href="#top" aria-label="Jungle Jim's Store and 3D Portfolio home">
-      <span class="brand-mark"><i></i><i></i><i></i></span>
-      <span>JUNGLE JIM'S <b>STORE &amp; 3D PORTFOLIO</b></span>
-    </a>
-    <nav aria-label="Main navigation">
-      <a href="#catalog">Catalog</a>
-      <a href="characters.html">Characters</a>
-      <a href="scifi.html">Sci-Fi</a>
-      <a href="vehicles.html">Vehicles</a>
-      <a href="animals.html">Animals</a>
-      <a href="potatoes.html">Potatoes</a>
-      <a href="#jungle-jim-tv">Jungle Jim TV</a>
-      <a href="games.html">Games</a>
-      <a href="#about">About</a>
-      <a class="nav-cta" href="https://backgroundpeople.gumroad.com/" target="_blank" rel="noopener">Gumroad ↗</a>
-    </nav>
-  </header>
-
-  <main id="top">
-    <section class="hero shell">
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span> DIGITAL TOOLS FOR 3D CREATORS</p>
-        <h1>Jungle Jim</h1>
-        <p class="lede">World Famous Mediocre 3D artist</p>
-        <p class="ai-motto">3D <span aria-label="loves">♥</span> AI</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#explore">Explore all 9 sections <span>↓</span></a>
-          <a class="button ghost" href="https://backgroundpeople.gumroad.com/" target="_blank" rel="noopener">Visit creator ↗</a>
-        </div>
-        <div class="metrics" aria-label="Store highlights">
-          <div><strong id="product-count">—</strong><span>CURATED PRODUCTS</span></div>
-          <div><strong>8</strong><span>SECTIONS TO EXPLORE</span></div>
-          <div><strong>∞</strong><span>CREATIVE POSSIBILITIES</span></div>
-        </div>
-      </div>
-      <div class="hero-visual" aria-label="Interactive 3D Blender-inspired sculpture. Move your pointer to rotate it.">
-        <canvas id="scene"></canvas>
-        <div class="visual-label top"><span>●</span> INTERACTIVE / 3D</div>
-        <div class="visual-label bottom">MOVE TO ORBIT <span>↗</span></div>
-      </div>
-    </section>
-
-    <section class="explore shell" id="explore">
-      <div class="explore-head">
-        <div>
-          <p class="eyebrow"><span></span> CHOOSE YOUR DESTINATION</p>
-          <h2>Nine strange<br><em>worlds await.</em></h2>
-        </div>
-        <p>Shop tools, meet questionable heroes, inspect machines and creatures, or tune in to Jungle Jim TV. Pick a portal and start exploring.</p>
-      </div>
-      <div class="portal-grid">
-        <a class="portal portal-store" href="#catalog">
-          <span class="portal-no">01 / 09</span><div class="portal-art" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="portal-copy"><h3>Store Catalog</h3><p>Blender add-ons, characters, environments and asset packs.</p></div><b>ENTER ↓</b>
-        </a>
-        <a class="portal portal-characters" href="characters.html">
-          <span class="portal-no">02 / 09</span><div class="portal-art" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="portal-copy"><small>3D MODEL ARCHIVE</small><h3>Characters</h3><p>Animated heroes, monsters, weirdos and background people.</p></div><b>SELECT ↗</b>
-        </a>
-        <a class="portal portal-scifi" href="scifi.html">
-          <span class="portal-no">03 / 09</span><div class="portal-art" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="portal-copy"><small>DEEP SPACE SECTOR</small><h3>Sci-Fi</h3><p>Spaceships, robots and mysterious intergalactic machinery.</p></div><b>LAUNCH ↗</b>
-        </a>
-        <a class="portal portal-vehicles" href="vehicles.html">
-          <span class="portal-no">04 / 09</span><div class="portal-art" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="portal-copy"><small>MOTOR POOL</small><h3>Vehicles</h3><p>Cars, aircraft, transports and machines built to move.</p></div><b>DRIVE ↗</b>
-        </a>
-        <a class="portal portal-animals" href="animals.html">
-          <span class="portal-no">05 / 09</span><div class="portal-art" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="portal-copy"><small>CREATURE HABITAT</small><h3>Animals</h3><p>Wild, prehistoric, aquatic and slightly suspicious creatures.</p></div><b>TRACK ↗</b>
-        </a>
-        <a class="portal portal-potatoes" href="potatoes.html">
-          <span class="portal-no">06 / 09</span><div class="portal-art" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="portal-copy"><small>EPIC WARRIORS</small><h3>Potatoes</h3><p>The starchiest fighters ever uploaded to the internet.</p></div><b>BATTLE ↗</b>
-        </a>
-        <a class="portal portal-tv" href="#jungle-jim-tv">
-          <span class="portal-no">07 / 09</span><div class="portal-art" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="portal-copy"><small>NOW TRANSMITTING</small><h3>Jungle Jim TV</h3><p>Product demos, animated shorts and signals from the archive.</p></div><b>WATCH ↓</b>
-        </a>
-        <a class="portal portal-about" href="#about">
-          <span class="portal-no">08 / 09</span><div class="portal-art" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="portal-copy"><small>BEHIND THE SCENES</small><h3>About</h3><p>Meet the world-famous mediocre artist behind the pixels.</p></div><b>DISCOVER ↓</b>
-        </a>
-        <a class="portal portal-vehicles" href="games.html">
-          <span class="portal-no">09 / 09</span><div class="portal-art" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="portal-copy"><h3>Games</h3><p>Explore Jungle Jim’s games, starting with Jazz Racer.</p></div><b>EXPLORE</b>
-        </a>
-      </div>
-    </section>
-
-    <section class="catalog shell" id="catalog">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow"><span></span> THE COLLECTION</p>
-          <h2>Find your next<br>creative shortcut.</h2>
-        </div>
-        <div class="catalog-tools">
-          <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search the catalog..." autocomplete="off"></label>
-          <div class="filters" id="catalog-filters" role="group" aria-label="Filter products"></div>
-        </div>
-      </div>
-      <div id="product-grid" class="product-grid" aria-live="polite"></div>
-      <div id="empty" class="empty" hidden>No assets found. Try another search.</div>
-    </section>
-
-    <section class="tv-section" id="jungle-jim-tv">
-      <div class="shell tv-layout">
-        <div class="tv-copy">
-          <p class="eyebrow"><span></span> NOW TRANSMITTING</p>
-          <h2>Jungle Jim<br><em>TV.</em></h2>
-          <p>Product demos, animated creatures and strange new worlds—broadcast direct from the Jungle Jim archive.</p>
-          <div class="channel-readout"><small>NOW PLAYING</small><strong id="tv-now-playing">CH 01 / BACKGROUND PEOPLE</strong></div>
-          <div class="channel-list" id="channel-list" role="group" aria-label="Jungle Jim TV channels"></div>
-          <a class="youtube-link" href="https://www.youtube.com/@backgroundpeople-blender" target="_blank" rel="noopener">VISIT THE YOUTUBE CHANNEL <span>↗</span></a>
-        </div>
-        <div class="tv-stage" id="tv-stage">
-          <div class="tv-glow" aria-hidden="true"></div>
-          <div class="tv-set" id="tv-set">
-            <div class="tv-antenna" aria-hidden="true"><i></i><i></i><b></b></div>
-            <div class="tv-case">
-              <div class="tv-bezel">
-                <div class="tv-screen">
-                  <video id="jungle-video" controls playsinline preload="metadata"></video>
-                  <iframe id="youtube-video" title="Jungle Jim TV YouTube player" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen hidden></iframe>
-                  <div class="youtube-file-fallback" id="youtube-file-fallback" hidden>
-                    <span>YT</span><strong>WEB PLAYER REQUIRED</strong>
-                    <p>YouTube blocks embedded playback from direct file previews.</p>
-                    <a id="youtube-fallback-link" href="https://www.youtube.com/@backgroundpeople-blender/videos" target="_blank" rel="noopener">WATCH THIS VIDEO ↗</a>
-                  </div>
-                  <div class="tv-scanlines" aria-hidden="true"></div>
-                  <div class="tv-glass" aria-hidden="true"></div>
-                  <button class="tv-start" id="tv-start" type="button"><span>▶</span> START BROADCAST</button>
-                </div>
-              </div>
-              <div class="tv-controls" aria-hidden="true">
-                <div class="tv-logo">JUNGLE<br><b>JIM</b></div>
-                <div class="dial"><i></i></div><div class="dial small"><i></i></div>
-                <div class="speaker"></div>
-              </div>
-            </div>
-            <div class="tv-feet" aria-hidden="true"><i></i><i></i></div>
-          </div>
-          <div class="tv-floor" aria-hidden="true"></div>
-          <p class="orbit-hint">MOVE LEFT / RIGHT TO LOOK AROUND</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="about shell" id="about">
-      <div class="about-card">
-        <p class="eyebrow"><span></span> MADE FOR THE FLOW</p>
-        <h2>Less setup.<br><em>More making.</em></h2>
-        <p>Every product links directly to its official Gumroad page. Secure checkout, downloads, licensing details and product updates are handled there by the creator.</p>
-        <a class="button primary" href="https://backgroundpeople.gumroad.com/" target="_blank" rel="noopener">Open the full storefront ↗</a>
-      </div>
-      <div class="orbital" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="core">B</div></div>
-    </section>
-  </main>
-
-  <footer class="shell">
-    <a class="brand" href="#top"><span class="brand-mark"><i></i><i></i><i></i></span><span>JUNGLE JIM'S <b>STORE &amp; 3D PORTFOLIO</b></span></a>
-    <p>Independent catalog for Background People products.</p>
-    <a href="#top">BACK TO TOP ↑</a>
-  </footer>
+  <div id="site"></div>
+  <noscript>Enable JavaScript to browse the interactive portfolio. <a href="https://sketchfab.com/jungle_jim">Sketchfab</a> · <a href="https://backgroundpeople.gumroad.com/">Gumroad</a></noscript>
   <script src="products.js?v=20261216"></script>
-  <script src="app.js"></script>
+  <script src="library.js"></script>
+  <script src="model-metadata.js?v=studio"></script>
+
+  <script src="studio.js"></script>
+  <script src="viewer.js"></script>
 </body>
 </html>

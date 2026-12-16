@@ -125,33 +125,40 @@ function count(value) {
 }
 
 async function writeCollections(all) {
-  const characters = all.characters;
-  const path = new URL('characters.js', ROOT);
-  const current = await readFile(path, 'utf8');
-  const marker = 'const metadataReady=';
-  const remainder = current.slice(current.indexOf(marker));
-  const fighterLines = characters.map(model => `[${js(model.uid)},${js(model.name)}]`);
-  await writeFile(path, `const FIGHTERS = [\n${fighterLines.join(',\n')}\n].map(([id,name])=>({id,name}));\n${remainder}`);
-
-  for (const [key, config] of Object.entries(COLLECTIONS)) {
-    if (key === 'characters') continue;
-    const models = all[key];
-    const archive = models.map(model => [model.uid, model.name]);
-    const note = `${models.length} current public models from Jungle Jim's live ${key === 'scifi' ? 'Sci-Fi' : key[0].toUpperCase() + key.slice(1)} collection.`;
-    const output = `window.ARCHIVE_CONFIG=${js({ hue: config.hue, stats: config.stats, note })};\nwindow.ARCHIVE_MODELS=${js(archive)};\n`;
-    await writeFile(new URL(config.file, ROOT), output);
+  const library = {};
+  for (const [group, entries] of Object.entries(all)) {
+    if (!entries.length) throw new Error('Empty Sketchfab collection: ' + group);
+    for (const model of entries) {
+      library[model.uid] ??= {
+        name: model.name, free: model.isDownloadable === true, likes: model.likeCount,
+        license: model.license?.label, groups: []
+      };
+      library[model.uid].groups.push(group);
+    }
   }
 
   const unique = new Map(Object.values(all).flat().map(model => [model.uid, model]));
   const metadata = {};
   for (const model of unique.values()) {
+    const thumb = 'thumbnails/' + model.uid + '.jpg';
+    const path = new URL(thumb, ROOT);
+    try {
+      await readFile(path);
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+      const response = await request(thumbnailFor(model));
+      const bytes = Buffer.from(await response.arrayBuffer());
+      if (bytes[0] !== 255 || bytes[1] !== 216) throw new Error('Invalid JPEG for ' + model.uid);
+      await writeFile(path, bytes);
+    }
     metadata[model.uid] = {
       desc: oneLine(model.description) || 'No model description has been provided.',
-      tags: (model.tags || []).map(tag => tag.name).filter(Boolean), thumb: thumbnailFor(model),
+      tags: (model.tags || []).map(tag => tag.name).filter(Boolean), thumb,
       tri: count(model.faceCount), vert: count(model.vertexCount)
     };
   }
   await writeFile(new URL('model-metadata.js', ROOT), `window.MODEL_METADATA=${js(metadata)};\n`);
+  await writeFile(new URL('library.js', ROOT), 'window.LIBRARY=' + JSON.stringify(library, null, 2) + ';\n');
 }
 
 const modelsOnly = process.argv.includes('--models-only');
