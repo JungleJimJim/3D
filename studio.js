@@ -2,6 +2,7 @@ const $ = selector => document.querySelector(selector);
 const page = location.pathname.split('/').pop().replace('.html','') || 'index';
 const categories = {characters:'Characters', scifi:'Sci-Fi', vehicles:'Vehicles', animals:'Animals', potatoes:'Potatoes'};
 const artwork = {
+  tools:'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-7.91 7.91a2.12 2.12 0 0 1-3-3l7.91-7.91a6 6 0 0 1 7.94-7.94z',
   cube:'M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5',
   play:'M8 6h8c3 0 4 2 5 6l1 5c.6 3-2 4-4 2l-3-3H9l-3 3c-2 2-4.6 1-4-2l1-5c1-4 2-6 5-6ZM6 11h4m-2-2v4m7-1h.1m2-2h.1',
   bag:'M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3',
@@ -43,7 +44,7 @@ document.addEventListener('error',event=>{
   if(product?.image)image.src=product.image;
 },true);
 const brand=`<a class="wordmark" href="index.html" aria-label="Jungle Jim home"><svg width="46" height="34" viewBox="0 0 46 34" fill="currentColor" aria-hidden="true"><path d="M12 1h14l-6 23-10 9H0l2-9h7l4-15h-3zm16 0h17l-6 23-10 9H16l10-9h2l4-15h-6z"/></svg>JUNGLE JIM</a>`;
-const navItems=[['index','Home'],['models','Free 3D Models'],['games','Games'],['shop','Shop'],['tv','Jungle Jim TV']];
+const navItems=[['index','Home'],['models','Free 3D Models'],['games','Games'],['tools','Tools'],['shop','Shop'],['tv','Jungle Jim TV']];
 const current=categories[page]?'models':page;
 const controls = label=>`<div class="controls"><button aria-label="Previous ${label}" data-step="-1">${icon('prev')}</button><button aria-label="Next ${label}" data-step="1">${icon('next')}</button></div>`;
 const browse = (title,href,action)=>`<div class="section-title"><h2>${title}</h2><a href="${href}">${action} ${icon('arrow')}</a>${controls(title)}</div>`;
@@ -51,6 +52,7 @@ const gameFeature=`<div class="race"><img src="jazz-racer.jpg" alt="Jazz Racer D
   ${page==='games'?`<iframe title="Jazz Racer on itch.io" src="https://itch.io/embed/5324164?linkback=true" width="552" height="167"></iframe><a class="inline" href="${gameUrl}">Jazz Racer on itch.io ${icon('external')}</a>`:
   `<a class="cta" href="games.html">${icon('play')} Explore games ${icon('arrow')}</a>`}
 </div></div>`;
+const categoryLink=t=>t==='Tools'?'tools.html':'shop.html?type='+encodeURIComponent(t);
 const home=`<section class="banner">
   <img class="mascot" src="jim.webp" fetchpriority="high" alt="Jungle Jim’s gorilla mascot in a space suit and mirrored shades">
   <div class="wrap"><div class="intro">
@@ -59,6 +61,7 @@ const home=`<section class="banner">
     <p>World Famous Mediocre 3D artist</p>
     <div class="actions"><a class="cta" href="models.html">${icon('cube')} Free 3D Models</a>
     <a class="cta outline" href="games.html">${icon('play')} Games</a>
+    <a class="cta outline" href="tools.html">${icon('tools')} Tools</a>
     <a class="cta outline" href="shop.html">${icon('bag')} Shop</a></div>
   </div></div>
 </section>
@@ -67,18 +70,19 @@ const home=`<section class="banner">
   <div class="groups">${Object.entries(categories).map(([slug,name])=>`<a href="${slug}.html">${name} ${icon('external')}</a>`).join('')}</div></section>
   <section class="shelf" id="games">${gameFeature}</section>
   <section class="shelf" id="catalog">${browse('Shop','shop.html','View all '+shop.length)}<div class="rail" id="picks"></div>
-  <div class="groups">${shopCategories.map(type=>`<a href="shop.html?type=${encodeURIComponent(type)}">${type} ${icon('external')}</a>`).join('')}</div></section>
+  <div class="groups">${shopCategories.map(type=>`<a href="${categoryLink(type)}">${type} ${icon('external')}</a>`).join('')}</div></section>
   <section id="about" class="scene"><img src="art/about.webp" alt="" loading="lazy"><div><h2>Jungle Jim</h2><p>World Famous Mediocre 3D artist &nbsp; / &nbsp; 3D <span>♥</span> AI</p><a href="tv.html" class="inline">${icon('tv')} Watch Jungle Jim TV</a></div></section>
 </div>`;
-const catalogPage=page==='shop';
+const catalogPage=page==='shop'||page==='tools';
 const types=['All',...shopCategories,'Free'];
-const selected=new URLSearchParams(location.search).get('type');
+const selected=page==='tools'?'Tools':new URLSearchParams(location.search).get('type');
+if(page==='shop'&&selected==='Tools')location.replace('tools.html');
 const type=catalogPage && types.includes(selected)?selected:'All';
 const shopArt={All:'shop',Tools:'tools','Blender Add-ons':'addons',Software:'software',Textures:'textures','3D Models':'assets',Free:'free'};
 const scene=catalogPage?shopArt[type]:page;
 const shopTitle=type==='All'?'Shop':type==='Free'?'Free products':type;
 const title = categories[page] || (catalogPage?shopTitle:page==='games'?'Games':page==='tv'?'Jungle Jim TV':'Free 3D Models');
-const searchField=`<label>${icon('search')}<input type="search" id="filter" aria-label="Search ${title}" placeholder="Search ${catalogPage?'products':'models'}…"></label>`;
+const searchField=`<label>${icon('search')}<input type="search" id="filter" aria-label="Search ${title}" placeholder="Search ${page==='tools'?'tools':catalogPage?'products':'models'}…"></label>`;
 function banner(withSearch=false){
   return `<div class="scene heading">
     <img src="art/${scene}.webp" alt="" fetchpriority="high">
@@ -87,7 +91,7 @@ function banner(withSearch=false){
 }
 const collection=`<div class="wrap collection">
   ${banner(true)}
-  <div class="filters"></div><div class="summary"><span role="status" id="total"></span>
+  ${page==='tools'?'':'<div class="filters"></div>'}<div class="summary"><span role="status" id="total"></span>
   <select id="sort" aria-label="Sort results"><option value="featured">Featured</option>${catalogPage?'<option value="price">Price, low to high</option>':'<option value="likes">Most liked</option>'}<option value="name">Name, A–Z</option></select></div>
   <div class="grid" id="results"></div></div>`;
 $('#site').innerHTML=`<header><div class="wrap bar">${brand}
@@ -134,7 +138,7 @@ if(page==='index'){
   if(['#catalog','#explore','#games','#about'].includes(location.hash))document.getElementById(location.hash.slice(1)).scrollIntoView();
 }else if(page==='tv') mountTV();
 else if(page!=='games'){
- $('.filters').innerHTML=catalogPage?types.map(t=>`<a href="shop.html?type=${encodeURIComponent(t)}" class="${type===t?'chosen':''}">${t}</a>`).join(''):
+ if(page!=='tools') $('.filters').innerHTML=catalogPage?types.map(t=>`<a href="${categoryLink(t)}" class="${type===t?'chosen':''}">${t}</a>`).join(''):
  Object.entries({models:'All free',...categories}).map(([id,label])=>`<a class="${id===page?'chosen':''}" href="${id}.html">${label}</a>`).join('');
  const source=catalogPage?shop.filter(p=>type==='All'||p.type===type||(type==='Software'&&p.software)||(type==='Free'&&p.price==='FREE')):categories[page]?models.filter(m=>m.groups.includes(page)):ordered;
  const price=p=>parseFloat(p.price.replace(/[^0-9.]/g,''))||0;
@@ -146,7 +150,8 @@ else if(page!=='games'){
      case 'likes':visible.sort((a,b)=>b.likes-a.likes);break;
      case 'price':visible.sort((a,b)=>price(a)-price(b));break;
    }
-   $('#total').textContent=visible.length+(catalogPage?' products':' models');
+   const noun=page==='tools'?'tool':catalogPage?'product':'model';
+   $('#total').textContent=visible.length+' '+noun+(visible.length===1?'':'s');
    $('#results').innerHTML=visible.map(card).join('')||'<p>No results. Try a different search.</p>';
  }
  $('#filter').oninput=render;

@@ -38,7 +38,8 @@ h1,h2{font:400 clamp(50px,6vw,104px)/1.08 Anton,Impact,sans-serif;text-transform
 .intro p{font-size:clamp(19px,1.8vw,33px);font-weight:600;letter-spacing:-.035em}
 .actions{gap:12px;margin-top:clamp(26px,2.75vw,53px)}
 .cta{background:#111;color:white;border:2px solid #111;gap:11px;padding:0 clamp(16px,1.6vw,32px);min-height:54px;font-size:16px;font-weight:750;border-radius:9px;justify-content:center;width:fit-content}
-.cta.outline{color:#111;background:transparent}
+.actions .cta{padding-inline:clamp(12px,1vw,24px)}
+.cta.outline{color:#111;background:#ffcb0b}
 .cta:hover{transform:translateY(-3px);background:white;color:#101011}
 .cta.outline:hover{color:white;background:#101011}
 .shelf{padding:clamp(38px,3.8vw,74px) 0}
@@ -172,6 +173,10 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(8px)}
 #matches img{width:64px;height:50px;object-fit:cover;border-radius:7px}
 #matches small{margin-left:auto;color:var(--yellow)}
 @keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:1300px){
+  .actions .cta{font-size:14px;min-height:48px;gap:7px;padding:0 12px}
+  nav{gap:18px}
+}
 @media(max-width:1050px){
   .wrap,.shell{width:92%}
   nav{gap:18px;font-size:14px}
@@ -182,7 +187,7 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(8px)}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .rail{grid-auto-columns:calc((100% - 28px)/3);gap:14px}
 }
-@media(max-width:880px){
+@media(max-width:960px){
   #menu{display:block}
   nav{display:none;position:absolute;top:100%;left:0;width:100%;padding:20px 5%;background:#101011;box-shadow:0 16px 26px #0005;font-size:18px}
   nav.open{display:grid;gap:4px}
@@ -190,8 +195,8 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(8px)}
   .tools{gap:20px}
   .intro h1{font-size:12vw}
   .intro p{font-size:18px}
-  .actions .cta{padding:0 12px}
-  .actions .outline svg{display:none}
+  .actions{display:grid;grid-template-columns:1.3fr 1fr}
+  .actions .cta{width:100%;padding:0 12px}
   .detail{display:block}
   .detail section{max-height:none}
   .viewer{min-height:0;height:42dvh}
@@ -210,8 +215,7 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(8px)}
   .intro p{font-size:clamp(16px,4.6vw,23px)}
   .kicker{font-size:11px}
   .actions{gap:7px;margin-top:20px}
-  .actions .cta{min-height:44px;font-size:14px;padding:0 11px;gap:6px;flex:1;white-space:nowrap}
-  .actions .cta:first-child{flex:1.6}
+  .actions .cta{min-height:44px;font-size:14px;padding:0 11px;gap:6px;white-space:nowrap}
   .section-title{gap:12px;margin-bottom:19px}
   .section-title h2{font-size:clamp(28px,7vw,40px)}
   .section-title a{font-size:14px;gap:6px}
