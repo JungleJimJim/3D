@@ -21,10 +21,19 @@ const models = Object.entries(window.LIBRARY).map(([id,model])=>({
   name:model.name.replace(/\s*by jungle jim/ig,'').replace(/\s*\(animated\)/ig,'').replace(/ Free DL$/i,'').trim()
 }));
 const free = models.filter(m=>m.free);
+const toolSlugs = new Set([
+  'video-background-remover-ben3-studio',
+  'long-cat-avatar-studio',
+  'AI-image-video-studio',
+  'uasset-to-fbx-exporter-unreal-engine-animations-to-fbx-exporter',
+  'png-to-mp4'
+]);
+const shopCategories = ['Tools','Blender Add-ons','Software','Textures','3D Models'];
 const shop = window.PRODUCTS.map(p=>{
+  const tool = toolSlugs.has(new URL(p.url).pathname.split('/').pop());
   const software = /image & video studio|uasset|pngs to mp4/i.test(p.name);
-  const type = software ? 'Software' : p.category==='software' ? 'Blender Add-ons' : p.category==='materials' ? 'Textures' : '3D Models';
-  return {...p,type,thumb:'shop/'+p.image.split('/').pop()+'.webp'};
+  const type = tool ? 'Tools' : software ? 'Software' : p.category==='software' ? 'Blender Add-ons' : p.category==='materials' ? 'Textures' : '3D Models';
+  return {...p,type,software,thumb:'shop/'+p.image.split('/').pop()+'.webp'};
 });
 const gameUrl='https://junglejimjim.itch.io/jazz-racer';
 document.addEventListener('error',event=>{
@@ -58,13 +67,26 @@ const home=`<section class="banner">
   <div class="groups">${Object.entries(categories).map(([slug,name])=>`<a href="${slug}.html">${name} ${icon('external')}</a>`).join('')}</div></section>
   <section class="shelf" id="games">${gameFeature}</section>
   <section class="shelf" id="catalog">${browse('Shop','shop.html','View all '+shop.length)}<div class="rail" id="picks"></div>
-  <div class="groups">${['Blender Add-ons','Software','Textures','3D Models'].map(type=>`<a href="shop.html?type=${encodeURIComponent(type)}">${type} ${icon('external')}</a>`).join('')}</div></section>
-  <section id="about"><h2>Jungle Jim</h2><p>World Famous Mediocre 3D artist &nbsp; / &nbsp; 3D <span>♥</span> AI</p><a href="tv.html" class="inline">${icon('tv')} Watch Jungle Jim TV</a></section>
+  <div class="groups">${shopCategories.map(type=>`<a href="shop.html?type=${encodeURIComponent(type)}">${type} ${icon('external')}</a>`).join('')}</div></section>
+  <section id="about" class="scene"><img src="art/about.webp" alt="" loading="lazy"><div><h2>Jungle Jim</h2><p>World Famous Mediocre 3D artist &nbsp; / &nbsp; 3D <span>♥</span> AI</p><a href="tv.html" class="inline">${icon('tv')} Watch Jungle Jim TV</a></div></section>
 </div>`;
 const catalogPage=page==='shop';
-const title = categories[page] || (catalogPage?'Shop':page==='games'?'Games':'Free 3D Models');
+const types=['All',...shopCategories,'Free'];
+const selected=new URLSearchParams(location.search).get('type');
+const type=catalogPage && types.includes(selected)?selected:'All';
+const shopArt={All:'shop',Tools:'tools','Blender Add-ons':'addons',Software:'software',Textures:'textures','3D Models':'assets',Free:'free'};
+const scene=catalogPage?shopArt[type]:page;
+const shopTitle=type==='All'?'Shop':type==='Free'?'Free products':type;
+const title = categories[page] || (catalogPage?shopTitle:page==='games'?'Games':page==='tv'?'Jungle Jim TV':'Free 3D Models');
+const searchField=`<label>${icon('search')}<input type="search" id="filter" aria-label="Search ${title}" placeholder="Search ${catalogPage?'products':'models'}…"></label>`;
+function banner(withSearch=false){
+  return `<div class="scene heading">
+    <img src="art/${scene}.webp" alt="" fetchpriority="high">
+    <div><h1>${title}</h1>${withSearch?searchField:''}</div>
+  </div>`;
+}
 const collection=`<div class="wrap collection">
-  <div class="heading"><h1>${title}</h1><label>${icon('search')}<input type="search" id="filter" aria-label="Search ${title}" placeholder="Search ${catalogPage?'the shop':'models'}…"></label></div>
+  ${banner(true)}
   <div class="filters"></div><div class="summary"><span role="status" id="total"></span>
   <select id="sort" aria-label="Sort results"><option value="featured">Featured</option>${catalogPage?'<option value="price">Price, low to high</option>':'<option value="likes">Most liked</option>'}<option value="name">Name, A–Z</option></select></div>
   <div class="grid" id="results"></div></div>`;
@@ -73,7 +95,7 @@ $('#site').innerHTML=`<header><div class="wrap bar">${brand}
 <div class="tools"><button id="find" aria-label="Search site">${icon('search')}</button>
 <a class="store" href="https://backgroundpeople.gumroad.com/" target="_blank" rel="noopener">Gumroad ${icon('external')}</a>
 <button id="menu" aria-label="Toggle navigation" aria-controls="links" aria-expanded="false">${icon('menu')}</button></div></div></header>
-<main>${page==='index'?home:page==='games'?`<div class="wrap collection"><h1>Games</h1>${gameFeature}</div>`:page==='tv'?'<div id="broadcast"></div>':collection}</main>
+<main>${page==='index'?home:page==='games'?`<div class="wrap collection">${banner()}${gameFeature}</div>`:page==='tv'?`<div class="wrap tv-banner">${banner()}</div><div id="broadcast"></div>`:collection}</main>
 <footer class="wrap">${brand}<a href="index.html#about">About</a><a href="https://sketchfab.com/jungle_jim">Sketchfab</a><a href="https://junglejimjim.itch.io/">itch.io</a><a href="https://www.youtube.com/@backgroundpeople-blender">YouTube</a></footer>
 <dialog id="finder"><div class="finder-head">${icon('search')}<input type="search" aria-label="Search site" placeholder="Search models, games and products…"><button aria-label="Close search" data-close>${icon('close')}</button></div><div id="matches"></div></dialog>
 <dialog id="preview" aria-label="3D model preview"></dialog>`;
@@ -112,12 +134,9 @@ if(page==='index'){
   if(['#catalog','#explore','#games','#about'].includes(location.hash))document.getElementById(location.hash.slice(1)).scrollIntoView();
 }else if(page==='tv') mountTV();
 else if(page!=='games'){
- const types=['All','Blender Add-ons','Software','Textures','3D Models','Free'];
- const selected=new URLSearchParams(location.search).get('type');
- const type=types.includes(selected)?selected:'All';
  $('.filters').innerHTML=catalogPage?types.map(t=>`<a href="shop.html?type=${encodeURIComponent(t)}" class="${type===t?'chosen':''}">${t}</a>`).join(''):
  Object.entries({models:'All free',...categories}).map(([id,label])=>`<a class="${id===page?'chosen':''}" href="${id}.html">${label}</a>`).join('');
- const source=catalogPage?shop.filter(p=>type==='All'||p.type===type||(type==='Free'&&p.price==='FREE')):categories[page]?models.filter(m=>m.groups.includes(page)):ordered;
+ const source=catalogPage?shop.filter(p=>type==='All'||p.type===type||(type==='Software'&&p.software)||(type==='Free'&&p.price==='FREE')):categories[page]?models.filter(m=>m.groups.includes(page)):ordered;
  const price=p=>parseFloat(p.price.replace(/[^0-9.]/g,''))||0;
  function render(){
    const q=$('#filter').value.toLowerCase().trim();
