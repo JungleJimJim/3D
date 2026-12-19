@@ -37,6 +37,8 @@ const shop = window.PRODUCTS.map(p=>{
   return {...p,type,software,thumb:'shop/'+p.image.split('/').pop()+'.webp'};
 });
 const gameUrl='https://junglejimjim.itch.io/jazz-racer';
+const youtubeChannel='https://www.youtube.com/@AINIMANIA-3D/videos';
+const twitterProfile='https://x.com/jungle_jimjim';
 document.addEventListener('error',event=>{
   const image=event.target;
   if(!(image instanceof HTMLImageElement))return;
@@ -86,7 +88,12 @@ const searchField=`<label>${icon('search')}<input type="search" id="filter" aria
 function banner(withSearch=false){
   return `<div class="scene heading">
     <img src="art/${scene}.webp" alt="" fetchpriority="high">
-    <div><h1>${title}</h1>${withSearch?searchField:''}</div>
+    <div><h1>${title}</h1>${withSearch?searchField:''}
+      ${page==='tv'?`<a class="inline tv-channel" href="${youtubeChannel}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 18" width="24" height="18" aria-hidden="true"><rect width="24" height="18" rx="5" fill="#f03"/><path d="M10 5 17 9 10 13Z" fill="white"/></svg>
+        AINIMANIA-3D on YouTube ${icon('external')}
+      </a>`:''}
+    </div>
   </div>`;
 }
 const collection=`<div class="wrap collection">
@@ -100,7 +107,10 @@ $('#site').innerHTML=`<header><div class="wrap bar">${brand}
 <a class="store" href="https://backgroundpeople.gumroad.com/" target="_blank" rel="noopener">Gumroad ${icon('external')}</a>
 <button id="menu" aria-label="Toggle navigation" aria-controls="links" aria-expanded="false">${icon('menu')}</button></div></div></header>
 <main>${page==='index'?home:page==='games'?`<div class="wrap collection">${banner()}${gameFeature}</div>`:page==='tv'?`<div class="wrap tv-banner">${banner()}</div><div id="broadcast"></div>`:collection}</main>
-<footer class="wrap">${brand}<a href="index.html#about">About</a><a href="https://sketchfab.com/jungle_jim">Sketchfab</a><a href="https://junglejimjim.itch.io/">itch.io</a><a href="https://www.youtube.com/@backgroundpeople-blender">YouTube</a></footer>
+<footer class="wrap">${brand}<a href="index.html#about">About</a><a href="https://sketchfab.com/jungle_jim">Sketchfab</a><a href="https://junglejimjim.itch.io/">itch.io</a>
+  <a href="${youtubeChannel}" target="_blank" rel="noopener">YouTube</a>
+  <a href="${twitterProfile}" target="_blank" rel="noopener">X (Twitter)</a>
+</footer>
 <dialog id="finder"><div class="finder-head">${icon('search')}<input type="search" aria-label="Search site" placeholder="Search models, games and products…"><button aria-label="Close search" data-close>${icon('close')}</button></div><div id="matches"></div></dialog>
 <dialog id="preview" aria-label="3D model preview"></dialog>`;
 $('#menu').onclick=e=>{

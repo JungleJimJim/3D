@@ -120,6 +120,9 @@ footer .wordmark{margin-right:auto;color:white}
 #about.scene{display:flex;align-items:center;padding:clamp(24px,3vw,56px);margin-bottom:40px}
 #about.scene p{max-width:38vw}
 .tv-banner{padding-block:24px}
+.tv-channel{margin-top:16px;min-height:44px;padding:8px 14px;border:1px solid #606064;border-radius:9px;background:#101011}
+.tv-channel svg:first-child{width:24px}
+.tv-channel:hover{border-color:var(--yellow)}
 #broadcast .tv-copy h2{display:none}
 #broadcast .tv-copy{padding-top:40px}
 #broadcast .tv-layout{min-height:660px}
@@ -242,6 +245,10 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(8px)}
   .finder-head{padding:10px}
   .finder-head>svg{display:none}
   #matches small{display:none}
+}
+@media(max-width:380px){
+  .tv-channel{font-size:13px;gap:6px;padding-inline:8px}
+  footer{column-gap:9px;font-size:13px}
 }
 @media(max-width:370px){.actions .cta svg{display:none}.actions .cta{font-size:13px;padding:0 8px}.metrics a svg{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
