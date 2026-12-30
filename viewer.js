@@ -27,7 +27,7 @@ function showModel(index){
 preview.onclose=()=>preview.replaceChildren();
 const searchResults=$('#matches');
 const query=$('#finder input');
-const allItems=[{name:'Jazz Racer',type:'Games',thumb:'jazz-racer.jpg',url:'games.html'},...shop,...models];
+const allItems=[marsfall,{name:'Jazz Racer',type:'Games',thumb:'jazz-racer.jpg',url:'games.html'},...shop,...models];
 function findMatches(){
  const q=query.value.toLowerCase().trim();
  const items=allItems.filter(m=>[m.name,m.type,...(m.tags||[])].join(' ').toLowerCase().includes(q));

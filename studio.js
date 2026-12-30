@@ -37,6 +37,7 @@ const shop = window.PRODUCTS.map(p=>{
   return {...p,type,software,thumb:'shop/'+p.image.split('/').pop()+'.webp'};
 });
 const gameUrl='https://junglejimjim.itch.io/jazz-racer';
+const marsfall={name:'Marsfall',type:'Games',thumb:'marsfall.jpg',url:'https://backgroundpeople.gumroad.com/l/Marsfall'};
 const youtubeChannel='https://www.youtube.com/@AINIMANIA-3D/videos';
 const twitterProfile='https://x.com/jungle_jimjim';
 document.addEventListener('error',event=>{
@@ -50,7 +51,15 @@ const navItems=[['index','Home'],['models','Free 3D Models'],['games','Games'],[
 const current=categories[page]?'models':page;
 const controls = label=>`<div class="controls"><button aria-label="Previous ${label}" data-step="-1">${icon('prev')}</button><button aria-label="Next ${label}" data-step="1">${icon('next')}</button></div>`;
 const browse = (title,href,action)=>`<div class="section-title"><h2>${title}</h2><a href="${href}">${action} ${icon('arrow')}</a>${controls(title)}</div>`;
-const gameFeature=`<div class="race"><img src="jazz-racer.jpg" alt="Jazz Racer Deluxe cover"><div><h2>Jazz Racer</h2>
+const gameFeature=`<a class="marsfall" href="${marsfall.url}" target="_blank" rel="noopener">
+  <img src="${marsfall.thumb}" alt="" loading="lazy">
+  <div>
+    <div class="kicker"><i></i> EARLY ACCESS</div>
+    <h2>${marsfall.name}</h2>
+    <span class="cta">View on Gumroad ${icon('external')}</span>
+  </div>
+</a>
+<div class="race"><img src="jazz-racer.jpg" alt="Jazz Racer Deluxe cover"><div><h2>Jazz Racer</h2>
   ${page==='games'?`<iframe title="Jazz Racer on itch.io" src="https://itch.io/embed/5324164?linkback=true" width="552" height="167"></iframe><a class="inline" href="${gameUrl}">Jazz Racer on itch.io ${icon('external')}</a>`:
   `<a class="cta" href="games.html">${icon('play')} Explore games ${icon('arrow')}</a>`}
 </div></div>`;
